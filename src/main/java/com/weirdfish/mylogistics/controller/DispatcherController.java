@@ -1,5 +1,6 @@
 package com.weirdfish.mylogistics.controller;
 
+import com.weirdfish.mylogistics.domain.dto.DispatcherInfoDTO;
 import com.weirdfish.mylogistics.domain.dto.LoginFormDTO;
 import com.weirdfish.mylogistics.domain.dto.Result;
 import com.weirdfish.mylogistics.service.DispatcherService;
@@ -25,6 +26,14 @@ public class DispatcherController {
     @PostMapping("/login")
     public Result login(@RequestBody LoginFormDTO loginFormDTO) {
         return dispatcherService.login(loginFormDTO);
+    }
+
+    @PostMapping("/register")
+    public Result register(@RequestBody LoginFormDTO loginFormDTO) { return dispatcherService.register(loginFormDTO); }
+
+    @PostMapping("/info")
+    public Result updateInfo(@RequestBody DispatcherInfoDTO dispatcherInfoDTO) {
+        return dispatcherService.updateInfo(dispatcherInfoDTO);
     }
 
 }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.weirdfish.mylogistics.mapper.VehicleMapper">
+
+    <update id="updateVehicle">
+        update vehicle
+        <set>
+            <if test="licensePlate != null">
+                license_plate = #{licensePlate},
+            </if>
+            <if test="teamId != null">
+                team_id = #{teamId},
+            </if>
+            <if test="maxLoad != null">
+                max_load = #{maxLoad},
+            </if>
+            <if test="maxVolume != null">
+                max_volume = #{maxVolume},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+        </set>
+        where id = #{id};
+    </update>
+</mapper>

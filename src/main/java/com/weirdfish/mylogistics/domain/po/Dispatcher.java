@@ -14,7 +14,7 @@ public class Dispatcher implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private String id;
+    private Integer id;
 
     private String name;
 
@@ -22,7 +22,7 @@ public class Dispatcher implements Serializable {
 
     private String phone;
 
-    private int age;
+    private Integer age;
 
     private String gender;
 

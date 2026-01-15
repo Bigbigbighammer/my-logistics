@@ -1,4 +1,4 @@
 package com.weirdfish.mylogistics.controller;
 
-public class TransPortOrderController {
+public class TransportOrderController {
 }

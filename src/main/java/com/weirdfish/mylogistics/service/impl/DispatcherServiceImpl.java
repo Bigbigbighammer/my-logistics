@@ -1,6 +1,8 @@
 package com.weirdfish.mylogistics.service.impl;
 
 import ch.qos.logback.core.util.StringUtil;
+import cn.hutool.core.bean.BeanUtil;
+import com.weirdfish.mylogistics.domain.dto.DispatcherInfoDTO;
 import com.weirdfish.mylogistics.domain.dto.LoginFormDTO;
 import com.weirdfish.mylogistics.domain.dto.Result;
 import com.weirdfish.mylogistics.domain.po.Dispatcher;
@@ -36,5 +38,18 @@ public class DispatcherServiceImpl implements DispatcherService {
         claims.put("name", dispatcher.getName());
         String jwtToken = JwtUtils.generateJwt(claims);
         return Result.ok(jwtToken);
+    }
+
+    @Override
+    public Result register(LoginFormDTO loginFormDTO) {
+        dispatcherMapper.addDispatcher(loginFormDTO.getPhone(), loginFormDTO.getPassword());
+        return Result.ok();
+    }
+
+    @Override
+    public Result updateInfo(DispatcherInfoDTO dispatcherInfoDTO) {
+        Dispatcher dispatcher = BeanUtil.copyProperties(dispatcherInfoDTO, Dispatcher.class);
+        dispatcherMapper.updateDispatcher(dispatcher);
+        return Result.ok();
     }
 }
