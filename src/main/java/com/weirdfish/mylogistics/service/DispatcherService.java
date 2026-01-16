@@ -3,13 +3,17 @@ package com.weirdfish.mylogistics.service;
 import com.weirdfish.mylogistics.domain.dto.DispatcherInfoDTO;
 import com.weirdfish.mylogistics.domain.dto.LoginFormDTO;
 import com.weirdfish.mylogistics.domain.dto.Result;
+import com.weirdfish.mylogistics.domain.vo.DispatcherVO;
+import com.weirdfish.mylogistics.domain.vo.LoginVO;
 import org.springframework.stereotype.Service;
 
 
 public interface DispatcherService {
-    Result login(LoginFormDTO loginFormDTO);
+    LoginVO login(LoginFormDTO loginFormDTO) throws Exception;
 
-    Result register(LoginFormDTO loginFormDTO);
+    void register(LoginFormDTO loginFormDTO);
 
-    Result updateInfo(DispatcherInfoDTO dispatcherInfoDTO);
+    void updateInfo(DispatcherInfoDTO dispatcherInfoDTO);
+
+    DispatcherVO getInfo(Integer id) throws Exception;
 }

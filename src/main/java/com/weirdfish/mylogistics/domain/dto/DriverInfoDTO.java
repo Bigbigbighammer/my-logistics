@@ -19,4 +19,6 @@ public class DriverInfoDTO {
 
     private Long teamId;
 
+    private String licenseLevel;
+
 }

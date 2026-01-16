@@ -37,4 +37,34 @@
         </set>
         where id = #{id};
     </update>
+
+    <select id="getTransportOrder" resultType="com.weirdfish.mylogistics.domain.vo.TransportOrderVO">
+        select transport_order.id, goods_weight, goods_volume, destination, customer_name, customer_phone, transport_order.status, vehicle_id, driver_id, create_time, update_time, driver.name as driverName, vehicle.license_plate as licensePlate
+        from transport_order
+        left join driver on transport_order.driver_id = driver.id
+        left join vehicle on transport_order.vehicle_id = vehicle.id
+        <where>
+            <if test="driverId != null">
+                driver_id = #{driverId}
+            </if>
+            <if test="vehicleId != null">
+                and vehicle_id = #{vehicleId}
+            </if>
+            <if test="status != null">
+                and transport_order.status = #{status}
+            </if>
+            <if test="beginTime != null and endTime != null">
+                and transport_order.create_time between #{beginTime} and #{endTime}
+            </if>
+        </where>
+        order by update_time
+    </select>
+
+    <select id="getTransportOrderById" resultType="com.weirdfish.mylogistics.domain.vo.TransportOrderVO">
+        select transport_order.id, goods_weight, goods_volume, destination, customer_name, customer_phone, transport_order.status, vehicle_id, driver_id, create_time, update_time, driver.name as driverName, vehicle.license_plate as licensePlate
+        from transport_order
+        left join driver on transport_order.driver_id = driver.id
+        left join vehicle on transport_order.vehicle_id = vehicle.id
+        where transport_order.id = #{id}
+    </select>
 </mapper>

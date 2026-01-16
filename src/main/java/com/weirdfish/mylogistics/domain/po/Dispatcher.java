@@ -26,6 +26,6 @@ public class Dispatcher implements Serializable {
 
     private String gender;
 
-    private Long teamId;
+    private Integer teamId;
 
 }

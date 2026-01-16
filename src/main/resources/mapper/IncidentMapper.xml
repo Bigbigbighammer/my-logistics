@@ -39,5 +39,53 @@
         </set>
         where id = #{id};
     </update>
+    <select id="getIncidentList" resultType="com.weirdfish.mylogistics.domain.vo.IncidentVO">
+        select incident.id, type, order_id, incident.vehicle_id, vehicle.license_plate as licensePlate,
+               incident.driver_id, driver.name as driverName,
+               handler_id, dispatcher.name as handlerName,
+               occur_time, description, handle_status, penalty_amount, handle_time
+        from incident
+        left join transport_order on incident.order_id = transport_order.id
+        left join driver on incident.driver_id = driver.id
+        left join vehicle on incident.vehicle_id = vehicle.id
+        left join transport_team on incident.team_id = transport_team.id
+        left join dispatcher on incident.handler_id = dispatcher.id
+        <where>
+            <if test="type != null">
+                and incident.type = #{type}
+            </if>
+            <if test="vehicleId != null">
+                and incident.vehicle_id = #{vehicleId}
+            </if>
+            <if test="orderId != null">
+                and incident.order_id = #{orderId}
+            </if>
+            <if test="driverId != null">
+                and incident.driver_id = #{driverId}
+            </if>
+            <if test="handlerId != null">
+                and incident.handler_id = #{handlerId}
+            <if test="handleStatus != null">
+                and incident.handle_status = #{handleStatus}
+            </if>
+            <if test="beginTime != null and endTime != null">
+                and incident.occur_time between #{beginTime} and #{endTime}
+            </if>
+        </where>
+        order by incident.occur_time desc
+    </select>
+    <select id="getIncidentById" resultType="com.weirdfish.mylogistics.domain.vo.IncidentVO">
+        select incident.id, type, order_id, incident.vehicle_id, vehicle.license_plate as licensePlate,
+               incident.driver_id, driver.name as driverName,
+               handler_id, dispatcher.name as handlerName,
+               occur_time, description, handle_status, penalty_amount, handle_time
+        from incident
+        left join transport_order on incident.order_id = transport_order.id
+        left join driver on incident.driver_id = driver.id
+        left join vehicle on incident.vehicle_id = vehicle.id
+        left join transport_team on incident.team_id = transport_team.id
+        left join dispatcher on incident.handler_id = dispatcher.id
+        where incident.id = #{id}
+    </select>
 
 </mapper>

@@ -4,7 +4,6 @@ import com.weirdfish.mylogistics.domain.po.Dispatcher;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -17,6 +16,9 @@ public interface DispatcherMapper {
 
     @Select("select id, name, phone, age, gender, team_id, password from dispatcher where team_id = #{teamId}")
     List<Dispatcher> getDispatcherByTeamId(int teamId);
+
+    @Select("select id, name, phone, age, gender, team_id, password from dispatcher where id = #{id}")
+    Dispatcher getDispatcherById(int id);
 
     @Insert("INSERT INTO dispatcher (name, phone, password, gender, team_id, age) values ('未知', #{phone}, #{password}, '男性', '1', '18')")
     void addDispatcher(String phone, String password);

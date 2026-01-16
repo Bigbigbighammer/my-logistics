@@ -25,4 +25,40 @@
         </set>
         where id = #{id};
     </update>
+
+    <select id="queryVehicleByDriverId" resultType="com.weirdfish.mylogistics.domain.vo.VehicleVO">
+        select vehicle.id, license_plate, name as teamName, max_load, cur_load, max_volume, cur_volume, status, total_orders
+            from vehicle
+            join transport_team
+            on vehicle.team_id = transport_team.id
+            where driver_id = #{driverId}
+    </select>
+    <select id="queryVehicle" resultType="com.weirdfish.mylogistics.domain.vo.VehicleVO">
+        select vehicle.id, license_plate, name as teamName, max_load, cur_load, max_volume, cur_volume, status, total_orders
+            from vehicle
+            join transport_team
+            on vehicle.team_id = transport_team.id
+            <where>
+                <if test="licensePlate != null">
+                    and license_plate = #{licensePlate}
+                </if>
+                <if test="teamId != null">
+                    and team_id = #{teamId}
+                </if>
+                <if test="status != null">
+                    and status = #{status}
+                </if>
+            </where>
+            order by vehicle.create_time desc
+    </select>
+    <select id="getVehicleById" resultType="com.weirdfish.mylogistics.domain.vo.VehicleVO"
+            parameterType="java.lang.Integer">
+        select vehicle.id, license_plate, name as teamName, max_load, cur_load, max_volume, cur_volume, status, total_orders
+            from vehicle
+            join transport_team
+            on vehicle.team_id = transport_team.id
+            where vehicle.id = #{id}
+    </select>
+
+
 </mapper>

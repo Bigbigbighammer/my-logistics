@@ -1,6 +1,7 @@
 package com.weirdfish.mylogistics.mapper;
 
 import com.weirdfish.mylogistics.domain.po.Vehicle;
+import com.weirdfish.mylogistics.domain.vo.VehicleVO;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
@@ -15,17 +16,14 @@ public interface VehicleMapper {
             "VALUES (#{licensePlate}, #{teamId}, #{maxLoad}, #{maxVolume})")
     void insertVehicle(Vehicle vehicle);
 
-    @Select("select id, license_plate, team_id, max_load, cur_load, max_volume, cur_volume, status, total_orders " +
-            "from vehicle where id = #{id}")
-    Vehicle queryVehicleById(int id);
-
-    @Select("select id, license_plate, team_id, max_load, cur_load, max_volume, cur_volume, status, total_orders " +
-            "from vehicle where team_id = #{teamId}")
-    List<Vehicle> queryVehicleByTeamId(int teamId);
+    List<VehicleVO> queryVehicleByDriverId(int driverId);
 
     @Delete("delete from vehicle where id = #{id}")
     void deleteVehicleById(int id);
 
     void updateVehicle(Vehicle vehicle);
 
+    List<VehicleVO> queryVehicle(Integer driverId, Integer teamId, String status);
+
+    VehicleVO getVehicleById(Integer id);
 }

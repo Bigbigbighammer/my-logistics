@@ -12,4 +12,7 @@ public interface TransportTeamMapper {
     @Select("select * from transport_team")
     List<TransportTeam> getTransportTeams();
 
+    @Select("select * from transport_team where id = #{id}")
+    TransportTeam getTransportTeamById(int id);
+
 }

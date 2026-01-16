@@ -18,7 +18,7 @@ public interface DriverMapper {
     @Select("select id, name, phone, age, gender, license_level, team_id, password from driver where team_id = #{teamId}")
     List<Driver> getDriversByTeamId(int teamId);
 
-    @Insert("INSERT INTO driver (name, phone, password, gender, team_id, age) values ('未知', #{phone}, #{password}, '男性', '1', '18')")
+    @Insert("INSERT INTO driver (name, phone, password, gender, team_id, age, license_level) values ('未知', #{phone}, #{password}, '男性', '1', '18', '未知')")
     void addDriver(String phone, String password);
 
     void updateDriver(Driver driver);
@@ -26,4 +26,6 @@ public interface DriverMapper {
     @Delete("delete from driver where id = #{id}")
     void deleteDriver(int id);
 
+    @Select("select * from driver where id = #{id}")
+    Driver getDriverById(Integer id);
 }

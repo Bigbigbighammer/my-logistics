@@ -4,10 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
+import java.io.Serializable;
+
 @Data
 @AllArgsConstructor
 @RequiredArgsConstructor
-public class Driver {
+public class Driver implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -23,6 +25,8 @@ public class Driver {
 
     private String gender;
 
-    private Long teamId;
+    private Integer teamId;
+
+    private String licenseLevel;
 
 }
