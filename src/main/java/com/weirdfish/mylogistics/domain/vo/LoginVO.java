@@ -11,6 +11,10 @@ public class LoginVO {
 
     private Integer id;
 
+    private String name;
+
+    private Integer teamId;
+
     private String token;
 
 }

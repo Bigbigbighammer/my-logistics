@@ -28,7 +28,7 @@
                 description = #{description},
             </if>
             <if test="handleStatus != null">
-                handler_status = #{handleStatus},
+                handle_status = #{handleStatus},
             </if>
             <if test="penaltyAmount != null">
                 penalty_amount = #{penaltyAmount},
@@ -51,9 +51,6 @@
         left join transport_team on incident.team_id = transport_team.id
         left join dispatcher on incident.handler_id = dispatcher.id
         <where>
-            <if test="type != null">
-                and incident.type = #{type}
-            </if>
             <if test="vehicleId != null">
                 and incident.vehicle_id = #{vehicleId}
             </if>
@@ -65,6 +62,7 @@
             </if>
             <if test="handlerId != null">
                 and incident.handler_id = #{handlerId}
+            </if>
             <if test="handleStatus != null">
                 and incident.handle_status = #{handleStatus}
             </if>

@@ -31,7 +31,11 @@ public class VehicleServiceImpl implements VehicleService {
 
     @Override
     public List<VehicleVO> getVehicleList(Integer driverId, Integer teamId, String status) {
-        return vehicleMapper.queryVehicle(driverId, teamId, status);
+        if (driverId == null) {
+            return vehicleMapper.queryVehicle(teamId, status);
+        } else {
+            return vehicleMapper.getVehicleByDriverId(driverId);
+        }
     }
 
     @Override

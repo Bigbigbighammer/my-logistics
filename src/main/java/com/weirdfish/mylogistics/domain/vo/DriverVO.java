@@ -15,8 +15,6 @@ public class DriverVO implements Serializable {
 
     private String name;
 
-    private String password;
-
     private String phone;
 
     private Integer age;

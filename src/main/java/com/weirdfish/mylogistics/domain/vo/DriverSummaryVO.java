@@ -9,7 +9,7 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class DriverPerformanceVO implements Serializable {
+public class DriverSummaryVO implements Serializable {
 
     private Integer driverId;
 
@@ -31,5 +31,5 @@ public class DriverPerformanceVO implements Serializable {
 
     private Integer incidentCount;
 
-    private Integer completionRatePercent;
+    private Double completionRatePercent;
 }

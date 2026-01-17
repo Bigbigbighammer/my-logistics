@@ -2,11 +2,11 @@ package com.weirdfish.mylogistics.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.weirdfish.mylogistics.domain.dto.IncidentDTO;
+import com.weirdfish.mylogistics.domain.po.Incident;
 import com.weirdfish.mylogistics.domain.vo.IncidentVO;
 import com.weirdfish.mylogistics.mapper.IncidentMapper;
 import com.weirdfish.mylogistics.service.IncidentService;
 import lombok.RequiredArgsConstructor;
-import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;

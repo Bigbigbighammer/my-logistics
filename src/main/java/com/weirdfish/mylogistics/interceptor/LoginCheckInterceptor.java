@@ -18,14 +18,14 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String jwt = request.getHeader("token");
         if (StringUtil.isNullOrEmpty(jwt)) {
-            Result error = Result.fail("请登录！");
+            Result error = Result.error("请登录！");
             String s = JSONObject.toJSONString(error);
             response.getWriter().write(s);
             return false;
         }
 
         Claims claims = JwtUtils.parseJWT(jwt);
-        String id = (String) claims.get("id");
+        Integer id = (Integer) claims.get("id");
         String name = (String) claims.get("name");
         UserDTO userDTO = new UserDTO();
         userDTO.setId(id);

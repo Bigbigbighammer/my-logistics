@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface TransportOrderService {
-    List<TransportOrderVO> getTransportOrderList(Integer driverId, Integer vehicleId, String status, LocalDateTime beginTime, LocalDateTime endTime);
+    List<TransportOrderVO> getTransportOrderList(Integer teamId, Integer driverId, Integer vehicleId, String status, LocalDateTime beginTime, LocalDateTime endTime);
 
     void updateTransportOrder(TransportOrderDTO transportOrderDTO);
 

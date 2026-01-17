@@ -15,6 +15,8 @@ public class VehicleVO implements Serializable {
 
     private String licensePlate;
 
+    private Integer teamId;
+
     private String teamName;
 
     private double maxLoad;

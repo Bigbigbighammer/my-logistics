@@ -23,4 +23,5 @@ public interface TransportOrderMapper {
             "values (#{goodsWeight}, #{goodsVolume}, #{destination}, #{customerName}, #{customerPhone}, #{status}, #{vehicleId}, #{driverId}, #{createTime}, #{updateTime})")
     void insertTransportOrder(TransportOrder transportOrder);
 
+    List<TransportOrderVO> getTransportOrderByTeamId(Integer teamId);
 }

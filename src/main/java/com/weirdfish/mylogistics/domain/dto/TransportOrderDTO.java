@@ -26,6 +26,8 @@ public class TransportOrderDTO implements Serializable {
 
     private Integer driverId;
 
+    private String status;
+
     private LocalDateTime createTime;
 
     private LocalDateTime updateTime;

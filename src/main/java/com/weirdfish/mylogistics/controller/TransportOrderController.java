@@ -26,8 +26,8 @@ public class TransportOrderController {
     }
 
     @GetMapping
-    public Result<List<TransportOrderVO>> getTransportOrderList(Integer driverId, Integer vehicleId, String status, LocalDateTime beginTime, LocalDateTime endTime) {
-        List<TransportOrderVO> transportOrderVOList = transportOrderService.getTransportOrderList(driverId, vehicleId, status, beginTime, endTime);
+    public Result<List<TransportOrderVO>> getTransportOrderList(Integer teamId, Integer driverId, Integer vehicleId, String status, LocalDateTime beginTime, LocalDateTime endTime) {
+        List<TransportOrderVO> transportOrderVOList = transportOrderService.getTransportOrderList(teamId, driverId, vehicleId, status, beginTime, endTime);
         return Result.success(transportOrderVOList);
     }
 

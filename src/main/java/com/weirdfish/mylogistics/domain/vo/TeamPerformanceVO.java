@@ -19,6 +19,6 @@ public class TeamPerformanceVO implements Serializable {
     private Integer completedOrders;
     private Double totalWeight;
     private Integer incidentCount;
-    private Integer completionRatePercent;
+    private Double completionRatePercent;
 
 }

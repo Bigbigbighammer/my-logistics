@@ -48,6 +48,8 @@ public class DriverServiceImpl implements DriverService {
         String jwtToken = JwtUtils.generateJwt(claims);
         loginVO.setId(driver.getId());
         loginVO.setToken(jwtToken);
+        loginVO.setTeamId(driver.getTeamId());
+        loginVO.setName(driver.getName());
         return loginVO;
     }
 

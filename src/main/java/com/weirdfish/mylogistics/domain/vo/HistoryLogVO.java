@@ -14,9 +14,9 @@ public class HistoryLogVO implements Serializable {
 
     private Long id;
 
-    private String tableName;
+    private String ObjectType;
 
-    private String recordId;
+    private String ObjectName;
 
     private String fieldName;
 

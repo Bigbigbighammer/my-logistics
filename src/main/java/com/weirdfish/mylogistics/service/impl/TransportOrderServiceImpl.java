@@ -19,8 +19,12 @@ public class TransportOrderServiceImpl implements TransportOrderService {
     private final TransportOrderMapper transportOrderMapper;
 
     @Override
-    public List<TransportOrderVO> getTransportOrderList(Integer driverId, Integer vehicleId, String status, LocalDateTime beginTime, LocalDateTime endTime) {
-        return transportOrderMapper.getTransportOrder(driverId, vehicleId, status, beginTime, endTime);
+    public List<TransportOrderVO> getTransportOrderList(Integer teamId, Integer driverId, Integer vehicleId, String status, LocalDateTime beginTime, LocalDateTime endTime) {
+        if (teamId != null) {
+            return transportOrderMapper.getTransportOrderByTeamId(teamId);
+        } else {
+            return transportOrderMapper.getTransportOrder(driverId, vehicleId, status, beginTime, endTime);
+        }
     }
 
     @Override

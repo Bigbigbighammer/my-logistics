@@ -23,7 +23,10 @@ public interface VehicleMapper {
 
     void updateVehicle(Vehicle vehicle);
 
-    List<VehicleVO> queryVehicle(Integer driverId, Integer teamId, String status);
+    List<VehicleVO> queryVehicle(Integer teamId, String status);
 
     VehicleVO getVehicleById(Integer id);
+
+    List<VehicleVO> getVehicleByDriverId(Integer driverId);
+
 }

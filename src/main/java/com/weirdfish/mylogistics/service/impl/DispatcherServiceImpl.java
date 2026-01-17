@@ -47,6 +47,8 @@ public class DispatcherServiceImpl implements DispatcherService {
         String jwtToken = JwtUtils.generateJwt(claims);
         loginVO.setId(dispatcher.getId());
         loginVO.setToken(jwtToken);
+        loginVO.setTeamId(dispatcher.getTeamId());
+        loginVO.setName(dispatcher.getName());
         return loginVO;
     }
 

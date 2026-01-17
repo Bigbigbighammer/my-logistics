@@ -11,7 +11,10 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new LoginCheckInterceptor()).excludePathPatterns(
                 "/dispatcher/login",
-                "/driver/login"
+                "/driver/login",
+                "/dispatcher/register",
+                "/driver/register",
+                "/error"
         );
     }
 }

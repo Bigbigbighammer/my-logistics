@@ -9,7 +9,7 @@ import java.util.List;
 @Mapper
 public interface HistoryLogMapper {
 
-    @Select("select * from history_log")
+    @Select("select * from history_log order by change_time desc")
     List<HistoryLog> getHistoryLogs();
 
 }

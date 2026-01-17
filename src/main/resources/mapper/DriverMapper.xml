@@ -20,6 +20,9 @@
             <if test="gender != null">
                 gender = #{gender},
             </if>
+            <if test="licenseLevel != null">
+                license_level = #{licenseLevel},
+            </if>
         </set>
         where id = #{id};
     </update>

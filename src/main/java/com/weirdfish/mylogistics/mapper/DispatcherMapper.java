@@ -20,7 +20,7 @@ public interface DispatcherMapper {
     @Select("select id, name, phone, age, gender, team_id, password from dispatcher where id = #{id}")
     Dispatcher getDispatcherById(int id);
 
-    @Insert("INSERT INTO dispatcher (name, phone, password, gender, team_id, age) values ('未知', #{phone}, #{password}, '男性', '1', '18')")
+    @Insert("INSERT INTO dispatcher (name, phone, password, gender, team_id, age) values ('未知', #{phone}, #{password}, '男性', 1, 18)")
     void addDispatcher(String phone, String password);
 
     void updateDispatcher(Dispatcher dispatcher);
